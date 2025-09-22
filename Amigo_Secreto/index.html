@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Amigo Secreto</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+    h1 {
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+    button {
+      margin: 5px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      background: #4CAF50;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .name-list, .result-list {
+      margin-top: 15px;
+      text-align: left;
+    }
+    .item {
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Amigo Secreto</h1>
+    <button id="gerar">Gerar 4 Nomes</button>
+    <button id="sortear">Sortear</button>
+    <div class="name-list" id="nomes"></div>
+    <div class="result-list" id="resultados"></div>
+  </div>
+
+  <script>
+    const nomesDiv = document.getElementById("nomes");
+    const resultadosDiv = document.getElementById("resultados");
+
+    const nomesBase = ["Alice","Bruno","Carla","Diego","Fernanda","Gustavo","Helena","Igor","Juliana","Lucas"];
+
+    let nomes = [];
+
+    function gerarNomes() {
+      nomes = [];
+      while(nomes.length < 4) {
+        const nome = nomesBase[Math.floor(Math.random() * nomesBase.length)];
+        if (!nomes.includes(nome)) nomes.push(nome);
+      }
+      exibirNomes();
+      resultadosDiv.innerHTML = "";
+    }
+
+    function exibirNomes() {
+      nomesDiv.innerHTML = nomes.map(n => `<div class='item'>${n}</div>`).join("");
+    }
+
+    function sortear() {
+      if (nomes.length < 2) return alert("Gere pelo menos 2 nomes!");
+      let sorteados = [...nomes];
+      let valido = false;
+      while(!valido) {
+        sorteados.sort(() => Math.random() - 0.5);
+        valido = nomes.every((n,i) => n !== sorteados[i]);
+      }
+      resultadosDiv.innerHTML = nomes.map((n,i) => `
+        <div class='item'>${n} → ${sorteados[i]}</div>`
+      ).join("");
+    }
+
+    document.getElementById("gerar").addEventListener("click", gerarNomes);
+    document.getElementById("sortear").addEventListener("click", sortear);
+  </script>
+</body>
+</html>
